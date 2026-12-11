@@ -8,11 +8,11 @@ Searching is a classic ADHD trap. It's endless, it feels productive, it's full o
 
 Check the master profile's "What I'm looking for" section first. If it's filled in, confirm in one line ("Still looking for remote front-end roles, £45k+?") and move on.
 
-If it's missing, run `onboarding.md` first. It collects the CV, location, hours, pay, contract type and definite nos in about 6 short questions.
+If it's missing, run `references/onboarding.md` first. It collects the CV, location, hours, pay, contract type and definite nos in about 6 short questions.
 
 ## S2. Search and filter
 
-- **Find leads anywhere:** web search, job boards, employer careers pages, sector sites (NHS Jobs, Teaching Vacancies, jobs.ac.uk, Charity Job, Civil Service Jobs and so on).
+- **Find leads anywhere:** web search, job boards, employer careers pages, sector sites (NHS Jobs, Teaching Vacancies, university job boards, Charity Job, Civil Service Jobs and so on).
 - **Treat boards and aggregators as leads only.** Before showing any job, check it on the employer's own careers page or applicant tracking system:
   - The page loads.
   - It isn't closed or expired.
@@ -54,12 +54,12 @@ End with one question: "Want to apply for one of these, see a few more, or save 
 ## S4. Hand off
 
 - **They pick one:** go straight to stage 2 (decode) of the application flow. The ad is already in hand, so don't fetch or ask for it again.
-- **They save some for later:** log them in the tracker with status `saved` (see `job-tracker.md`), with the closing date as the follow-up date, so the deadline is visible.
+- **They save some for later:** log them in the tracker with status `saved` (see `references/job-tracker.md`), with the closing date as the follow-up date, so the deadline is visible.
 - **They want more:** show the next 3 to 5. After two extra rounds, gently suggest picking one: "Applying for one good fit beats finding ten."
 
 ## S5. The weekly search (the default offer)
 
-Live searching is slow, and much of what it finds is dead. A weekly search that reports only confirmed jobs takes the hunting off the user's plate entirely, so it's the default offer, made straight after onboarding (see `onboarding.md`), or after the first search for users who skipped onboarding.
+Live searching is slow, and much of what it finds is dead. A weekly search that reports only confirmed jobs takes the hunting off the user's plate entirely, so it's the default offer, made straight after onboarding (see `references/onboarding.md`), or after the first search for users who skipped onboarding.
 
 1. **Offer it:** "Want me to check for new jobs every week and send you only the ones that are open? I can also do a search right now."
 2. **If yes, ask when, as one question with choices:** "When would you like them? For example, Monday morning, Sunday evening, or another day and time." Use the user's own time zone. A time when they usually have some energy works best, so if they hesitate, suggest that.
@@ -70,6 +70,6 @@ Live searching is slow, and much of what it finds is dead. A weekly search that 
    - when the user picks a job, go straight into the application flow
 4. **Confirm in one line:** "Done: every [day] at [time], up to 5 confirmed jobs." Mention they can change or stop it at any time.
 
-**If the session can't schedule tasks,** say so in one line and offer an alternative: a saved search with email alerts on the relevant job site (NHS Jobs, Teaching Vacancies, jobs.ac.uk, council sites and so on), set up with them step by step, or "just ask me to search whenever you like".
+**If the session can't schedule tasks,** say so in one line and offer an alternative: a saved search with email alerts on the relevant job site (NHS Jobs, Teaching Vacancies, university job boards, council sites and so on), set up with them step by step, or "just ask me to search whenever you like".
 
 If the user says no, don't offer again unless they ask.

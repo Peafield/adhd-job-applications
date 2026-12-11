@@ -32,7 +32,7 @@ Here's what I've got:
 - Not: [dealbreakers]
 ```
 
-**Then offer the weekly search** (see `job-search.md`, S5): "Want me to check for new jobs every week and send you only the ones that are open? I can also do a search right now." If they say yes, ask what day and time suit them.
+**Then offer the weekly search** (see `references/job-search.md`, S5): "Want me to check for new jobs every week and send you only the ones that are open? I can also do a search right now." If they say yes, ask what day and time suit them.
 
 **Saving it:** if memory is available, ask once: "Shall I remember this for next time? Otherwise I can give you a file to keep." Save to the master profile's "What I'm looking for" section, in whichever place they choose.
 

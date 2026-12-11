@@ -19,7 +19,7 @@ Ask one question about whatever isn't already known:
 
 ### Each criterion paragraph
 
-**Before showing:** run the style pass in `writing-style.md`. Statements are first person and should read like the user talking.
+**Before showing:** run the style pass in `references/writing-style.md`. Statements are first person and should read like the user talking.
 
 **Source check before showing:** go through the draft sentence by sentence. Every duty, step, outcome, number and time order must come from something the user said. Turn anything else into a question, or cut it.
 

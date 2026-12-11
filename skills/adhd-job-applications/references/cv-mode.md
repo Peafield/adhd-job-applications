@@ -13,7 +13,7 @@ Suggested order (most relevant first):
 
 ### Bullet points
 
-**Before showing:** run the style pass in `writing-style.md`.
+**Before showing:** run the style pass in `references/writing-style.md`.
 
 **Source check before showing:** go through the draft sentence by sentence. Every duty, step, outcome, number and time order must come from something the user said. Turn anything else into a question, or cut it.
 

@@ -7,7 +7,7 @@ Recalling achievements on demand is one of the hardest parts of an application, 
 
 ## 3a. Ask for an existing CV
 
-Ask for one question's worth: "Have you got a CV I can work from? Any version is fine: old, unfinished or messy." Accept any format, including pasted text, a file or a LinkedIn PDF export. Note the format it arrives in, because the finished CV should come back in the same format (see `cv-mode.md`).
+Ask for one question's worth: "Have you got a CV I can work from? Any version is fine: old, unfinished or messy." Accept any format, including pasted text, a file or a LinkedIn PDF export. Note the format it arrives in, because the finished CV should come back in the same format (see `references/cv-mode.md`).
 
 When probing, build questions from the CV and this conversation. If you also know things from memory or earlier chats, say so when you use them ("You mentioned in an earlier chat that you ran workshops. Is that right?"). Never present them as if the user had just said them.
 
@@ -78,7 +78,7 @@ Everything new goes into the evidence bank, tagged with the needs it shows, even
 
 - **Long or messy answers are welcome.** Pull out the facts, reflect them back in one or two lines, and carry on.
 - **"I don't know" or "nothing really".** Give an easier, more concrete version of the question, or offer two examples to choose from.
-- **Self-dismissal** ("that's not a real achievement"). See `tone-and-pacing.md`. Respond with their own facts, not with praise.
+- **Self-dismissal** ("that's not a real achievement"). See `references/tone-and-pacing.md`. Respond with their own facts, not with praise.
 
 ## Quick mode
 
