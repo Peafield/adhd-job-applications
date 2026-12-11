@@ -9,5 +9,21 @@
   "icon": "./.claude-plugin/icon.png",
   "license": "MIT",
   "homepage": "https://github.com/Peafield/adhd-job-applications",
-  "repository": "https://github.com/Peafield/adhd-job-applications"
+  "repository": "https://github.com/Peafield/adhd-job-applications",
+  "keywords": [
+    "adhd",
+    "job search",
+    "cv",
+    "resume",
+    "job applications",
+    "supporting statement",
+    "cover letter",
+    "executive dysfunction",
+    "careers",
+    "neurodivergent"
+  ],
+  "documentationUrl": "https://github.com/Peafield/adhd-job-applications#readme",
+  "supportUrl": "https://github.com/Peafield/adhd-job-applications/issues",
+  "privacyPolicyUrl": "https://github.com/Peafield/adhd-job-applications/blob/main/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Peafield/adhd-job-applications/blob/main/TERMS.md"
 }
