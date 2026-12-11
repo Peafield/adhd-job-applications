@@ -1,0 +1,692 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>__NAME__'s Job Hunt</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one-column ledger. Deadline header, stage counts, filterable application rows; add and edit in a sheet. */
+:root {
+  --bg: #F1F4F2;
+  --surface: #FFFFFF;
+  --ink: #15201C;
+  --muted: #59665F;
+  --line: #D6DDD9;
+  --accent: #0B6B5F;
+  --accent-ink: #FFFFFF;
+  --applied: #36557E;
+  --screening: #8A6000;
+  --interview: #6A4C9C;
+  --offer: #2B7838;
+  --rejected: #A0432C;
+  --withdrawn: #737B78;
+  --due: #9A5400;
+  --scrim: rgba(12, 20, 17, 0.45);
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101614;
+    --surface: #18201D;
+    --ink: #E4EBE7;
+    --muted: #97A49E;
+    --line: #2B3632;
+    --accent: #5BC6B2;
+    --accent-ink: #0B1513;
+    --applied: #8EAEDB;
+    --screening: #E2B54E;
+    --interview: #B49DE2;
+    --offer: #7DCB8B;
+    --rejected: #E58D77;
+    --withdrawn: #9AA29F;
+    --due: #F0A54A;
+    --scrim: rgba(0, 0, 0, 0.6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101614;
+  --surface: #18201D;
+  --ink: #E4EBE7;
+  --muted: #97A49E;
+  --line: #2B3632;
+  --accent: #5BC6B2;
+  --accent-ink: #0B1513;
+  --applied: #8EAEDB;
+  --screening: #E2B54E;
+  --interview: #B49DE2;
+  --offer: #7DCB8B;
+  --rejected: #E58D77;
+  --withdrawn: #9AA29F;
+  --due: #F0A54A;
+  --scrim: rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding-block: 28px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Header */
+.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
+.eyebrow { margin: 0 0 4px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+h1 { margin: 0; font: 700 clamp(30px, 5vw, 42px)/1.05 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
+.deadline { display: flex; align-items: baseline; gap: 10px; max-width: 320px; }
+.days { font: 700 44px/1 var(--font-display); color: var(--accent); font-variant-numeric: tabular-nums; }
+.days-label { font-size: 14px; color: var(--muted); line-height: 1.35; }
+
+/* Stage counts */
+.stages {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.stage { background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.stage .n { font: 600 28px/1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--c, var(--ink)); }
+.stage .l { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.stage[data-s="applied"] { --c: var(--applied); }
+.stage[data-s="screening"] { --c: var(--screening); }
+.stage[data-s="interview"] { --c: var(--interview); }
+.stage[data-s="offer"] { --c: var(--offer); }
+.stage[data-s="due"] { --c: var(--due); }
+.stage .n.zero { color: var(--muted); }
+
+/* Toolbar */
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.filters { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--surface); }
+.filters button {
+  font: 500 14px/1 var(--font-body);
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.filters .count { font-family: var(--font-data); font-size: 12px; margin-left: 4px; opacity: 0.8; }
+
+.btn {
+  font: 600 14px/1 var(--font-body);
+  border-radius: 8px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--muted); }
+.btn.danger { background: transparent; color: var(--rejected); border-color: color-mix(in srgb, var(--rejected) 45%, transparent); }
+.btn.danger.confirming { background: var(--rejected); color: var(--surface); }
+.btn.small { padding: 7px 11px; font-size: 13px; }
+.btn:disabled { opacity: 0.55; cursor: default; }
+
+/* Notices */
+.notice { margin: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--muted); }
+
+/* Application list */
+.list { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.apps { list-style: none; margin: 0; padding: 0; }
+.app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 168px 196px auto;
+  gap: 10px 20px;
+  align-items: start;
+  padding: 16px 18px;
+  border-top: 1px solid var(--line);
+}
+.app:first-child { border-top: 0; }
+.app-main { min-width: 0; }
+.company { margin: 0; font: 600 18px/1.25 var(--font-display); }
+.role { margin: 2px 0 0; font-weight: 500; }
+.meta { margin: 4px 0 0; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.dates { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; align-items: baseline; }
+.dates dt { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+.dates dd { margin: 0; font: 500 13px/1.4 var(--font-data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dates .ago { font-family: var(--font-body); font-size: 12px; color: var(--muted); margin-left: 6px; }
+.dates dd.is-due { color: var(--due); }
+.state { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.status-select {
+  --c: var(--applied);
+  appearance: none;
+  -webkit-appearance: none;
+  font: 600 13px/1.2 var(--font-body);
+  color: var(--c);
+  background-color: color-mix(in srgb, var(--c) 13%, var(--surface));
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
+  border-radius: 999px;
+  padding: 6px 30px 6px 12px;
+  cursor: pointer;
+  max-width: 100%;
+}
+.status-select:disabled { cursor: default; background-image: none; padding-right: 12px; opacity: 1; }
+.status-select option { color: var(--ink); background: var(--surface); }
+[data-status="screening"] .status-select, .status-select[data-status="screening"] { --c: var(--screening); }
+[data-status="interview"] .status-select, .status-select[data-status="interview"] { --c: var(--interview); }
+[data-status="offer"] .status-select, .status-select[data-status="offer"] { --c: var(--offer); }
+[data-status="rejected"] .status-select, .status-select[data-status="rejected"] { --c: var(--rejected); }
+[data-status="withdrawn"] .status-select, .status-select[data-status="withdrawn"] { --c: var(--withdrawn); }
+.flag {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--due);
+  background: color-mix(in srgb, var(--due) 12%, var(--surface));
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.actions { display: flex; gap: 8px; justify-content: flex-end; }
+.notes { grid-column: 1 / -1; font-size: 14px; }
+.notes summary { cursor: pointer; color: var(--muted); font-size: 13px; width: max-content; }
+.notes p { margin: 8px 0 0; max-width: 68ch; white-space: pre-wrap; overflow-wrap: anywhere; }
+.app[data-closed="true"] .company, .app[data-closed="true"] .role { color: var(--muted); }
+
+.empty { margin: 0; padding: 32px 18px; text-align: center; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .app { grid-template-columns: minmax(0, 1fr) auto; }
+  .app-main { grid-column: 1; grid-row: 1; }
+  .state { grid-column: 2; grid-row: 1; align-items: flex-end; }
+  .dates { grid-column: 1 / -1; }
+  .actions { grid-column: 1 / -1; justify-content: flex-start; }
+}
+@media (max-width: 600px) {
+  .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stage[data-s="due"] { grid-column: 1 / -1; }
+  .deadline { max-width: none; }
+}
+
+/* Sheet */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: var(--scrim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  width: 100%;
+  max-width: 640px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+}
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sheet-head h2 { margin: 0; font: 600 22px/1.2 var(--font-display); }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.field.wide { grid-column: 1 / -1; }
+.field > span { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.field input, .field select, .field textarea {
+  font: 400 15px/1.4 var(--font-body);
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 11px;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+.field textarea { resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.field .req { color: var(--rejected); }
+.form-error { margin: 0; color: var(--rejected); font-size: 14px; }
+.sheet-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.sheet-actions .spacer { flex: 1; }
+@media (max-width: 600px) {
+  .sheet-backdrop { align-items: flex-end; }
+  .fields { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  z-index: 30;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 500;
+  font-size: 14px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  max-width: calc(100% - 32px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .toast { animation: rise 0.18s ease-out; }
+  @keyframes rise { from { transform: translate(-50%, 8px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">Job applications</p>
+      <h1>__NAME__'s Job Hunt</h1>
+    </div>
+    <div class="deadline" id="deadline-box">
+      <span class="days" id="days-left">–</span>
+      <span class="days-label" id="days-label"></span>
+    </div>
+  </header>
+
+  <section class="stages" aria-label="Applications by stage">
+    <div class="stage" data-s="applied"><span class="n" id="n-applied">0</span><span class="l">Applied</span></div>
+    <div class="stage" data-s="screening"><span class="n" id="n-screening">0</span><span class="l">Screening</span></div>
+    <div class="stage" data-s="interview"><span class="n" id="n-interview">0</span><span class="l">Interviewing</span></div>
+    <div class="stage" data-s="offer"><span class="n" id="n-offer">0</span><span class="l">Offers</span></div>
+    <div class="stage" data-s="due"><span class="n" id="n-due">0</span><span class="l">Follow-ups due</span></div>
+  </section>
+
+  <div class="toolbar">
+    <div class="filters" role="group" aria-label="Show applications">
+      <button type="button" id="filter-active" data-filter="active" aria-pressed="true">Active<span class="count" id="c-active">0</span></button>
+      <button type="button" id="filter-closed" data-filter="closed" aria-pressed="false">Closed<span class="count" id="c-closed">0</span></button>
+      <button type="button" id="filter-all" data-filter="all" aria-pressed="false">All<span class="count" id="c-all">0</span></button>
+    </div>
+    <button type="button" class="btn primary" id="add-btn" hidden>Add application</button>
+  </div>
+
+  <p class="notice" id="notice" hidden></p>
+
+  <div class="list">
+    <ul class="apps" id="apps" aria-label="Applications"></ul>
+    <p class="empty" id="empty">Loading your applications…</p>
+  </div>
+</div>
+
+<div class="sheet-backdrop" id="sheet" hidden>
+  <form class="sheet" id="app-form" aria-labelledby="sheet-title" novalidate>
+    <div class="sheet-head">
+      <h2 id="sheet-title">Add application</h2>
+      <button type="button" class="btn ghost small" id="close-sheet">Close</button>
+    </div>
+    <div class="fields">
+      <label class="field"><span>Company <b class="req" aria-hidden="true">*</b></span><input id="f-company" autocomplete="off" required></label>
+      <label class="field"><span>Role <b class="req" aria-hidden="true">*</b></span><input id="f-role" autocomplete="off" required></label>
+      <label class="field"><span>Location</span><input id="f-location" autocomplete="off" placeholder="London · Hybrid"></label>
+      <label class="field"><span>Salary</span><input id="f-salary" autocomplete="off" placeholder="Amount asked, or Not stated"></label>
+      <label class="field"><span>Found via</span><input id="f-source" autocomplete="off" placeholder="LinkedIn, a friend…"></label>
+      <label class="field"><span>Applied via</span><input id="f-method" autocomplete="off" placeholder="Careers site, email…"></label>
+      <label class="field wide"><span>Advert link</span><input id="f-link" type="url" autocomplete="off" placeholder="https://"></label>
+      <label class="field"><span>Date applied</span><input id="f-applied" type="date"></label>
+      <label class="field"><span>Follow up on</span><input id="f-followup" type="date"></label>
+      <label class="field"><span>Status</span><select id="f-status"></select></label>
+      <label class="field wide"><span>Notes</span><textarea id="f-notes" rows="4" placeholder="Stack, contacts, interview dates…"></textarea></label>
+    </div>
+    <p class="form-error" id="form-error" hidden></p>
+    <div class="sheet-actions">
+      <button type="button" class="btn danger" id="delete-btn" hidden>Delete</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn ghost" id="cancel-btn">Cancel</button>
+      <button type="submit" class="btn primary" id="save-btn">Save</button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function () {
+  "use strict";
+  var STATUSES = [
+    { key: "saved", label: "Saved" },
+    { key: "applied", label: "Applied" },
+    { key: "screening", label: "Screening" },
+    { key: "interview", label: "Interviewing" },
+    { key: "offer", label: "Offer" },
+    { key: "rejected", label: "Rejected" },
+    { key: "withdrawn", label: "Withdrawn" }
+  ];
+  var ACTIVE = { saved: 1, applied: 1, screening: 1, interview: 1, offer: 1 };
+  // Filled in when the tracker is created. Leave DEADLINE as "" for no countdown.
+  var DEADLINE = "__DEADLINE__"; // YYYY-MM-DD or ""
+  var DEADLINE_LABEL = "__DEADLINE_LABEL__"; // e.g. "my contract ends"
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  var phase = "loading"; // loading | ready | unavailable
+  var col = null;
+  var apps = [];
+  var filter = "active";
+  var readOnly = false;
+  var editingId = null;
+  var followTouched = false;
+  var openNotes = {};
+  var toastTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+  var listEl = $("apps"), emptyEl = $("empty"), noticeEl = $("notice"), addBtn = $("add-btn");
+  var sheet = $("sheet"), form = $("app-form"), saveBtn = $("save-btn"), deleteBtn = $("delete-btn"), formError = $("form-error");
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function keyOf(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function parseKey(k) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(k || "");
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  }
+  function todayKey() { return keyOf(new Date()); }
+  function addDays(k, n) { var d = parseKey(k); if (!d) return ""; d.setDate(d.getDate() + n); return keyOf(d); }
+  function diffDays(a, b) { var da = parseKey(a), db = parseKey(b); if (!da || !db) return 0; return Math.round((db - da) / 86400000); }
+  function fmtShort(k) { var d = parseKey(k); return d ? d.getDate() + " " + MONTHS[d.getMonth()] : "—"; }
+  function ago(k) {
+    var n = diffDays(k, todayKey());
+    if (n === 0) return "today";
+    if (n === 1) return "yesterday";
+    if (n > 1) return n + " days ago";
+    return "in " + (-n) + (n === -1 ? " day" : " days");
+  }
+  function statusOf(a) { for (var i = 0; i < STATUSES.length; i++) if (STATUSES[i].key === a.status) return a.status; return "applied"; }
+  function isActive(a) { return !!ACTIVE[statusOf(a)]; }
+  function isDue(a) { var s = statusOf(a); return (s === "saved" || s === "applied" || s === "screening") && !!a.followUp && a.followUp <= todayKey(); }
+  function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : ""; }
+  function optionsHTML(sel) {
+    return STATUSES.map(function (s) { return '<option value="' + s.key + '"' + (s.key === sel ? " selected" : "") + ">" + s.label + "</option>"; }).join("");
+  }
+
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, 2600);
+  }
+
+  function rowHTML(a) {
+    var s = statusOf(a), id = esc(a.id), due = isDue(a);
+    var meta = [a.location, a.salary, a.method].filter(Boolean).map(esc).join(" · ");
+    var link = safeUrl(a.link);
+    var canEdit = !!col && !readOnly;
+    return '<li class="app" data-id="' + id + '" data-status="' + s + '" data-closed="' + (!isActive(a)) + '">' +
+      '<div class="app-main">' +
+        '<h3 class="company">' + esc(a.company || "Untitled") + "</h3>" +
+        (a.role ? '<p class="role">' + esc(a.role) + "</p>" : "") +
+        (meta ? '<p class="meta">' + meta + "</p>" : "") +
+      "</div>" +
+      '<dl class="dates">' +
+        "<dt>Applied</dt><dd>" + (a.applied ? fmtShort(a.applied) + '<span class="ago">' + ago(a.applied) + "</span>" : "—") + "</dd>" +
+        "<dt>Follow up</dt><dd" + (due ? ' class="is-due"' : "") + ">" + (a.followUp ? fmtShort(a.followUp) : "—") + "</dd>" +
+      "</dl>" +
+      '<div class="state">' +
+        '<label class="vh" for="st-' + id + '">Status for ' + esc(a.company) + "</label>" +
+        '<select class="status-select" id="st-' + id + '" data-id="' + id + '" data-status="' + s + '"' + (canEdit ? "" : " disabled") + ">" + optionsHTML(s) + "</select>" +
+        (due ? '<span class="flag">Follow-up due</span>' : "") +
+      "</div>" +
+      '<div class="actions">' +
+        (link ? '<a class="btn ghost small" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">Advert</a>' : "") +
+        (canEdit ? '<button type="button" class="btn ghost small edit-btn" data-id="' + id + '">Edit</button>' : "") +
+      "</div>" +
+      (a.notes ? '<details class="notes" data-id="' + id + '"' + (openNotes[a.id] ? " open" : "") + "><summary>Notes</summary><p>" + esc(a.notes) + "</p></details>" : "") +
+      "</li>";
+  }
+
+  function render() {
+    var hasDeadline = !!parseKey(DEADLINE);
+    $("deadline-box").hidden = !hasDeadline;
+    if (hasDeadline) {
+      var left = diffDays(todayKey(), DEADLINE);
+      $("days-left").textContent = String(Math.max(left, 0));
+      $("days-label").textContent = left > 0
+        ? (left === 1 ? "day" : "days") + " until " + fmtShort(DEADLINE) + (DEADLINE_LABEL ? ", when " + DEADLINE_LABEL : "")
+        : left === 0 ? "Today is the day" + (DEADLINE_LABEL ? ": " + DEADLINE_LABEL : "") : "Your deadline has passed. Keep going at your own pace.";
+    }
+
+    var counts = { applied: 0, screening: 0, interview: 0, offer: 0 }, due = 0, active = 0;
+    apps.forEach(function (a) {
+      var s = statusOf(a);
+      if (counts[s] != null) counts[s]++;
+      if (isActive(a)) active++;
+      if (isDue(a)) due++;
+    });
+    ["applied", "screening", "interview", "offer"].forEach(function (k) {
+      var el = $("n-" + k); el.textContent = counts[k]; el.classList.toggle("zero", counts[k] === 0);
+    });
+    $("n-due").textContent = due; $("n-due").classList.toggle("zero", due === 0);
+    $("c-active").textContent = active; $("c-closed").textContent = apps.length - active; $("c-all").textContent = apps.length;
+    ["active", "closed", "all"].forEach(function (f) { $("filter-" + f).setAttribute("aria-pressed", String(filter === f)); });
+
+    addBtn.hidden = !col || readOnly || phase !== "ready";
+
+    if (phase !== "ready") {
+      listEl.innerHTML = "";
+      emptyEl.hidden = phase !== "loading";
+      emptyEl.textContent = "Loading your applications…";
+      return;
+    }
+
+    var shown = apps.filter(function (a) {
+      return filter === "all" ? true : filter === "active" ? isActive(a) : !isActive(a);
+    }).sort(function (a, b) {
+      var d = String(b.applied || "").localeCompare(String(a.applied || ""));
+      return d !== 0 ? d : String(a.company || "").localeCompare(String(b.company || ""));
+    });
+
+    listEl.innerHTML = shown.map(rowHTML).join("");
+    if (shown.length) {
+      emptyEl.hidden = true;
+    } else {
+      emptyEl.hidden = false;
+      emptyEl.textContent = apps.length === 0
+        ? "No applications yet. Use Add application to log your first one."
+        : filter === "closed" ? "Nothing closed yet. Rejected and withdrawn applications appear here." : "No active applications. Add your next one to keep the search moving.";
+    }
+  }
+
+  function setUnavailable(msg) {
+    phase = "unavailable";
+    col = null;
+    noticeEl.textContent = msg;
+    noticeEl.hidden = false;
+    render();
+  }
+
+  function handleWriteError(e) {
+    var code = e && e.code;
+    if (code === "invalid_argument" || code === "not_granted") {
+      readOnly = true;
+      render();
+      return "You can view this tracker but not change it.";
+    }
+    if (code === "quota_exceeded") return "The tracker is full. Delete old applications to add new ones.";
+    if (code === "revoked") return "This page lost access to your saved applications. Reload to reconnect.";
+    return "Couldn't save that change. Check your connection and try again.";
+  }
+
+  // Status changes straight from the list
+  listEl.addEventListener("change", function (e) {
+    var sel = e.target;
+    if (!sel.classList || !sel.classList.contains("status-select") || !col) return;
+    var id = sel.getAttribute("data-id"), status = sel.value;
+    sel.setAttribute("data-status", status);
+    sel.disabled = true;
+    col.doc(id).update({ status: status, updated: new Date().toISOString() }).then(function () {
+      toast("Status updated");
+    }).catch(function (err) {
+      toast(handleWriteError(err));
+      render();
+    }).then(function () { sel.disabled = false; });
+  });
+  listEl.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest(".edit-btn") : null;
+    if (btn) openSheet(btn.getAttribute("data-id"));
+  });
+  listEl.addEventListener("toggle", function (e) {
+    var d = e.target;
+    if (d.tagName === "DETAILS") openNotes[d.getAttribute("data-id")] = d.open;
+  }, true);
+
+  ["active", "closed", "all"].forEach(function (f) {
+    $("filter-" + f).addEventListener("click", function () { filter = f; render(); });
+  });
+
+  // Sheet
+  $("f-status").innerHTML = optionsHTML("applied");
+  var FIELDS = ["company", "role", "location", "salary", "source", "method", "link", "applied", "followUp", "status", "notes"];
+  function fieldEl(name) { return $(name === "followUp" ? "f-followup" : "f-" + name); }
+
+  function openSheet(id) {
+    var a = null;
+    if (id) { for (var i = 0; i < apps.length; i++) if (apps[i].id === id) { a = apps[i]; break; } }
+    editingId = a ? a.id : null;
+    followTouched = !!a;
+    $("sheet-title").textContent = a ? "Edit application" : "Add application";
+    var today = todayKey();
+    var values = a ? a : { applied: today, followUp: addDays(today, 7), status: "applied" };
+    FIELDS.forEach(function (f) { fieldEl(f).value = values[f] != null ? values[f] : ""; });
+    if (a) fieldEl("status").value = statusOf(a);
+    deleteBtn.hidden = !a;
+    resetDelete();
+    formError.hidden = true;
+    saveBtn.disabled = false;
+    sheet.hidden = false;
+    $("f-company").focus();
+  }
+  function closeSheet() { sheet.hidden = true; editingId = null; resetDelete(); addBtn.focus(); }
+  function resetDelete() { deleteBtn.classList.remove("confirming"); deleteBtn.textContent = "Delete"; }
+
+  addBtn.addEventListener("click", function () { openSheet(null); });
+  $("close-sheet").addEventListener("click", closeSheet);
+  $("cancel-btn").addEventListener("click", closeSheet);
+  sheet.addEventListener("click", function (e) { if (e.target === sheet) closeSheet(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !sheet.hidden) closeSheet(); });
+  $("f-followup").addEventListener("input", function () { followTouched = true; });
+  $("f-applied").addEventListener("change", function () {
+    if (!followTouched && this.value) $("f-followup").value = addDays(this.value, 7);
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!col) return;
+    var data = {};
+    FIELDS.forEach(function (f) { data[f] = String(fieldEl(f).value || "").trim(); });
+    if (!data.company || !data.role) {
+      formError.textContent = "Add the company and the role so you can find this application later.";
+      formError.hidden = false;
+      (!data.company ? $("f-company") : $("f-role")).focus();
+      return;
+    }
+    if (data.link && !safeUrl(data.link)) data.link = "https://" + data.link.replace(/^\/+/, "");
+    data.updated = new Date().toISOString();
+    var wasEdit = !!editingId;
+    var write = wasEdit ? col.doc(editingId).set(data) : col.add(data);
+    saveBtn.disabled = true;
+    formError.hidden = true;
+    write.then(function () {
+      closeSheet();
+      toast(wasEdit ? "Saved" : "Application added");
+    }).catch(function (err) {
+      formError.textContent = handleWriteError(err);
+      formError.hidden = false;
+      saveBtn.disabled = false;
+    });
+  });
+
+  deleteBtn.addEventListener("click", function () {
+    if (!editingId || !col) return;
+    if (!deleteBtn.classList.contains("confirming")) {
+      deleteBtn.classList.add("confirming");
+      deleteBtn.textContent = "Confirm delete";
+      return;
+    }
+    var id = editingId;
+    deleteBtn.disabled = true;
+    col.doc(id).delete().then(function () {
+      deleteBtn.disabled = false;
+      closeSheet();
+      toast("Application deleted");
+    }).catch(function (err) {
+      deleteBtn.disabled = false;
+      formError.textContent = handleWriteError(err);
+      formError.hidden = false;
+    });
+  });
+
+  // Load
+  render();
+  var claudeApi = window.claude;
+  if (!claudeApi || typeof claudeApi.use !== "function") {
+    setUnavailable("Your saved applications load when this page is opened in Claude.");
+    return;
+  }
+  var loadTimer = setTimeout(function () {
+    if (phase === "loading") setUnavailable("Your applications are taking a while to load. Reload the page to try again.");
+  }, 10000);
+  claudeApi.use("db").then(function (db) {
+    clearTimeout(loadTimer);
+    if (!db) {
+      setUnavailable("Your saved applications can't load in this view. Open this page in Claude to see and update them.");
+      return;
+    }
+    col = db.collection("applications");
+    col.onSnapshot(function (snap) {
+      apps = snap.docs.map(function (d) {
+        var o = d.data() || {}, out = { id: d.id };
+        for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) out[k] = o[k];
+        return out;
+      });
+      clearTimeout(loadTimer);
+      phase = "ready";
+      noticeEl.hidden = true;
+      render();
+    }, function () {
+      setUnavailable("Your applications stopped syncing. Reload the page to reconnect.");
+    });
+  }).catch(function () {
+    setUnavailable("Your saved applications can't load in this view. Open this page in Claude to see and update them.");
+  });
+})();
+</script>
+
+</body></html>

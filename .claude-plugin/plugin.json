@@ -1,0 +1,13 @@
+{
+  "name": "adhd-job-applications",
+  "displayName": "ADHD Job Applications",
+  "version": "0.1.0",
+  "description": "Find jobs and write tailored CVs and supporting statements with a step-by-step process designed for ADHD and executive dysfunction.",
+  "author": {
+    "name": "Peter Coles"
+  },
+  "icon": "./icon.png",
+  "license": "MIT",
+  "homepage": "https://github.com/Peafield/adhd-job-applications",
+  "repository": "https://github.com/Peafield/adhd-job-applications"
+}
